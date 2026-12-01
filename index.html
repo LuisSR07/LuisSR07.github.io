@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luis Sautto | IT Systems &amp; AI Development</title>
+  <meta name="description" content="Portfolio of Luis Sautto: IT systems engineer and AI developer based in Vienna. Projects in Python, TypeScript and AI agents.">
+
+  <!-- Link preview when shared (LinkedIn, WhatsApp...) -->
+  <meta property="og:title" content="Luis Sautto | IT Systems &amp; AI Development">
+  <meta property="og:description" content="IT systems engineer and AI developer based in Vienna. My projects and experience.">
+  <meta property="og:image" content="https://luissr07.github.io/img/perfil.jpg">
+  <meta property="og:url" content="https://luissr07.github.io/">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Apply saved theme before first paint (prevents flicker) -->
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo">&lt;LS /&gt;</a>
+      <button type="button" class="nav__toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false">☰</button>
+      <nav class="nav__links" id="menu" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="theme-toggle" aria-label="Switch to light theme">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to IT &amp; AI roles · Vienna / Remote</p>
+          <p class="hero__hello">Hi, I'm</p>
+          <h1>Luis Sautto</h1>
+          <h2 class="hero__role">IT Systems &amp; AI Development <span class="accent">Python · AI · Automation</span></h2>
+          <p class="hero__desc">
+            Systems engineer with 5 years in IT administration and support.
+            Today I build applications and AI agents with clean, tested code.
+          </p>
+          <div class="hero__buttons">
+            <a href="#projects" class="btn btn--primary">View projects</a>
+            <a href="docs/CV-Luis-Sautto.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Download CV</a>
+          </div>
+          <div class="hero__social">
+            <a href="https://github.com/LuisSR07" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/luis-sautto-rivera" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <ul class="stats" aria-label="Key figures">
+          <li><strong>5</strong><span>years in IT</span></li>
+          <li><strong>~2,500</strong><span>devices managed</span></li>
+          <li><strong>3</strong><span>countries worked in</span></li>
+          <li><strong>3</strong><span>languages</span></li>
+        </ul>
+        <div class="hero__photo">
+          <picture>
+            <source srcset="img/perfil.webp" type="image/webp">
+            <img src="img/perfil.jpg" alt="Portrait of Luis Sautto" width="280" height="280">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section__title"><span class="accent">01.</span> About me</h2>
+        <div class="about">
+          <p>
+            I'm a <strong>Software &amp; Systems Engineer</strong> with almost 20 years of professional
+            experience across Mexico, the US and Austria. <strong>5 of those years have been in IT</strong>:
+            administration, support and systems engineering, including 2 years fully remote for
+            <strong>Colgate-Palmolive</strong> in the US. The rest I spent in sales, finance,
+            marketing and running my own businesses.
+          </p>
+          <p>
+            I'm currently completing a <strong>Master in AI Development</strong> at BIG school,
+            building websites, AI agents and automations with Python, Clean Architecture and testing.
+            That mix of backgrounds gives me something less common in IT:
+            I understand the business side and I know how to talk to customers.
+          </p>
+          <p>
+            Based in <strong>Vienna</strong> with a permanent Austrian work permit.
+            Native Spanish, fluent English, German in progress (A2).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section__title"><span class="accent">02.</span> Experience</h2>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__date">04/2026 – present</p>
+            <h3>Master in AI Development · <span class="accent">BIG school</span></h3>
+            <p>Websites and AI agents with Python, Clean Architecture and testing. LLMs, RAG, MCP, Docker and GitHub Actions.</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">01/2026 – 03/2026</p>
+            <h3>Marketing Manager · <span class="accent">ambient living cosmetics</span></h3>
+            <p>Built the brand's digital presence from zero: content strategy, campaigns and influencer collaborations.</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">2023 – 2025</p>
+            <h3>Systems Engineer · <span class="accent">Colgate-Palmolive / Hill's</span></h3>
+            <p>Owned the lifecycle of ~2,500 IT devices across 40+ US sites and reconciled ~$2M in annual lease payments with Finance. Fully remote.</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">2021 – 2023</p>
+            <h3>IT Administrator &amp; Support · <span class="accent">Alkemy</span></h3>
+            <p>Administered and monitored the infrastructure of a ride-sharing platform. Built Python automation tools.</p>
+          </li>
+        </ol>
+        <p class="timeline__more">Full background in my <a href="docs/CV-Luis-Sautto.pdf" target="_blank" rel="noopener">CV (PDF)</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section__title"><span class="accent">03.</span> Projects</h2>
+
+        <div class="projects">
+
+          <!-- Project 1 -->
+          <article class="card">
+            <picture>
+              <source srcset="img/projects/task-manager.webp" type="image/webp">
+              <img class="card__img" src="img/projects/task-manager.png" alt="Terminal showing the Smart Task Manager menu" width="802" height="513" loading="lazy">
+            </picture>
+            <div class="card__body">
+              <h3>Smart Task Manager</h3>
+              <p>
+                Python command-line app to manage tasks with JSON persistence.
+                It uses the OpenAI API to <strong>automatically break down complex tasks</strong>
+                into simple, actionable subtasks.
+              </p>
+              <ul class="tags">
+                <li>Python</li><li>OpenAI API</li><li>OOP</li><li>JSON</li>
+              </ul>
+              <div class="card__links">
+                <a href="https://github.com/LuisSR07/task-manager" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <picture>
+              <source srcset="img/projects/pedido-express.webp" type="image/webp">
+              <img class="card__img" src="img/projects/pedido-express.png" alt="Terminal showing the PedidoExpress test suite passing" width="960" height="540" loading="lazy">
+            </picture>
+            <div class="card__body">
+              <h3>PedidoExpress · SOLID Refactor</h3>
+              <p>
+                Refactored an online store's order service, split into single-responsibility
+                modules (<strong>SRP</strong>). New customer types, payment methods and invoice
+                formats are added as new files, without editing existing code (<strong>OCP</strong>).
+                Also fixed a bug that re-sent emails on every invoice export.
+              </p>
+              <ul class="tags">
+                <li>TypeScript</li><li>SOLID</li><li>Vitest</li><li>TDD</li>
+              </ul>
+              <div class="card__links">
+                <a href="https://github.com/LuisSR07/pedido-express" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card">
+            <picture>
+              <source srcset="img/projects/portfolio.webp" type="image/webp">
+              <img class="card__img" src="img/projects/portfolio.png" alt="Home section of this portfolio" width="960" height="540" loading="lazy">
+            </picture>
+            <div class="card__body">
+              <h3>This portfolio</h3>
+              <p>
+                Personal website built from scratch with HTML, CSS and JavaScript, no frameworks.
+                Responsive design, light/dark mode and deployed with GitHub Pages.
+              </p>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
+              </ul>
+              <div class="card__links">
+                <a href="https://github.com/LuisSR07/LuisSR07.github.io" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section__title"><span class="accent">04.</span> Skills</h2>
+        <div class="skills">
+          <div class="skills__group">
+            <h3>Development</h3>
+            <ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>HTML/CSS</li><li>Bash</li><li>PowerShell</li><li>Git/GitHub</li><li>Docker</li></ul>
+          </div>
+          <div class="skills__group">
+            <h3>AI</h3>
+            <ul class="tags"><li>LLM APIs</li><li>AI agents</li><li>MCP</li><li>RAG</li><li>n8n</li><li>Claude Code</li><li>Cursor</li><li>GitHub Copilot</li></ul>
+          </div>
+          <div class="skills__group">
+            <h3>IT Systems</h3>
+            <ul class="tags"><li>Microsoft 365</li><li>Google Workspace</li><li>Entra ID</li><li>SSO/MFA</li><li>Intune</li><li>Windows/macOS/Linux</li><li>ITIL</li><li>Jira</li></ul>
+          </div>
+          <div class="skills__group">
+            <h3>Best practices</h3>
+            <ul class="tags"><li>Clean Architecture</li><li>SOLID</li><li>Testing</li><li>OOP</li><li>OWASP</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section section--center">
+      <div class="container">
+        <h2 class="section__title"><span class="accent">05.</span> Contact</h2>
+        <p class="contact__text">
+          Have an opportunity or want to talk about a project? Drop me a line, I reply quickly.
+        </p>
+        <a href="mailto:luissautto07@gmail.com" class="btn btn--primary">Send an email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by Luis Sautto · <span id="year"></span></p>
+  </footer>
+
+</body>
+</html>
