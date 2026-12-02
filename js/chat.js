@@ -18,13 +18,17 @@
   const GREETING =
     "Hi! I'm Luis's AI assistant. Ask me about his experience, skills or projects. " +
     "You can ask in English, Deutsch or Español.";
+  // [translation key, English text]. German is in i18n.js.
   const SUGGESTIONS = [
-    "What's his IT experience?",
-    "Is he available to start?",
-    "What AI projects has he built?",
+    ["chat.s1", "What's his IT experience?"],
+    ["chat.s2", "Is he available to start?"],
+    ["chat.s3", "What AI projects has he built?"],
   ];
   const FALLBACK_ERROR =
     "Something went wrong. You can reach Luis directly at luissautto07@gmail.com.";
+
+  // Translation helper: German when the page is in German, the English text otherwise.
+  const tr = (key, english) => (window.i18n ? window.i18n.t(key, english) : english);
 
   // The conversation so far, sent with every question so the assistant keeps context.
   const history = [];
@@ -44,29 +48,31 @@
     type: "button",
     class: "chat-launcher",
     "aria-label": "Chat with Luis's AI assistant",
+    "data-i18n-attr": "aria-label:chat.launcher",
     "aria-controls": "chat",
     "aria-expanded": "false",
   }, "💬");
 
-  const panel = el("section", { id: "chat", class: "chat", "aria-label": "Chat with Luis's AI assistant" });
+  const panel = el("section", { id: "chat", class: "chat", "aria-label": "Chat with Luis's AI assistant", "data-i18n-attr": "aria-label:chat.launcher" });
   panel.hidden = true;
 
   const header = el("div", { class: "chat__header" });
   const titles = el("div");
   titles.append(
-    el("h2", { class: "chat__title" }, "Ask about Luis"),
-    el("p", { class: "chat__subtitle" }, "AI assistant · answers from his CV"),
+    el("h2", { class: "chat__title", "data-i18n": "chat.title" }, "Ask about Luis"),
+    el("p", { class: "chat__subtitle", "data-i18n": "chat.subtitle" }, "AI assistant · answers from his CV"),
   );
-  const closeBtn = el("button", { type: "button", class: "chat__close", "aria-label": "Close chat" }, "✕");
+  const closeBtn = el("button", { type: "button", class: "chat__close", "aria-label": "Close chat", "data-i18n-attr": "aria-label:chat.close" }, "✕");
   header.append(titles, closeBtn);
 
   // role="log" + aria-live: screen readers announce each new message.
   const messages = el("div", { class: "chat__messages", role: "log", "aria-live": "polite" });
 
   const suggestions = el("div", { class: "chat__suggestions" });
-  SUGGESTIONS.forEach((question) => {
-    const chip = el("button", { type: "button", class: "chat__chip" }, question);
-    chip.addEventListener("click", () => ask(question));
+  SUGGESTIONS.forEach(([key, question]) => {
+    const chip = el("button", { type: "button", class: "chat__chip", "data-i18n": key }, question);
+    // Read the text on click: it may have been translated since the chip was created.
+    chip.addEventListener("click", () => ask(chip.textContent));
     suggestions.append(chip);
   });
 
@@ -78,18 +84,22 @@
     maxlength: String(MAX_QUESTION_LENGTH),
     autocomplete: "off",
     "aria-label": "Your question",
+    "data-i18n-attr": "placeholder:chat.placeholder;aria-label:chat.inputLabel",
   });
-  const sendBtn = el("button", { type: "submit", class: "chat__send", "aria-label": "Send" }, "➤");
+  const sendBtn = el("button", { type: "submit", class: "chat__send", "aria-label": "Send", "data-i18n-attr": "aria-label:chat.send" }, "➤");
   form.append(input, sendBtn);
 
   // Privacy notice: visitors should know where their questions go before they type.
-  const note = el("p", { class: "chat__note" }, "AI answers can contain mistakes. Questions are processed by Anthropic. ");
-  note.append(el("a", { href: "privacy.html" }, "Privacy"));
+  const note = el("p", { class: "chat__note" });
+  note.append(
+    el("span", { "data-i18n": "chat.note" }, "AI answers can contain mistakes. Questions are processed by Anthropic. "),
+    el("a", { href: "privacy.html", "data-i18n": "chat.noteLink", "data-i18n-attr": "href:chat.noteHref" }, "Privacy"),
+  );
 
   panel.append(header, messages, suggestions, form, note);
   document.body.append(launcher, panel);
 
-  addMessage("assistant", GREETING);
+  addMessage("assistant", GREETING).dataset.i18n = "chat.greeting";
 
   // ----- Messages -----
   function addMessage(role, text, extraClass = "") {
@@ -100,7 +110,7 @@
   }
 
   function showTyping() {
-    const typing = el("p", { class: "chat__msg chat__msg--assistant chat__typing", "aria-label": "Assistant is typing" });
+    const typing = el("p", { class: "chat__msg chat__msg--assistant chat__typing", "aria-label": tr("chat.typing", "Assistant is typing") });
     typing.append(el("span"), el("span"), el("span"));
     messages.append(typing);
     messages.scrollTop = messages.scrollHeight;
@@ -157,13 +167,13 @@
 
       if (response.ok && typeof data.answer === "string") return data.answer;
       // The backend sends friendly messages for known errors (limit reached, service down...).
-      throw new Error(typeof data.detail === "string" ? data.detail : FALLBACK_ERROR);
+      throw new Error(typeof data.detail === "string" ? data.detail : tr("chat.fallback", FALLBACK_ERROR));
     } catch (error) {
       if (error.name === "AbortError") {
-        throw new Error("The assistant is taking too long. Please try again in a moment.");
+        throw new Error(tr("chat.timeout", "The assistant is taking too long. Please try again in a moment."));
       }
       // Network failures (offline, blocked...) have technical messages: show ours instead.
-      throw error instanceof TypeError ? new Error(FALLBACK_ERROR) : error;
+      throw error instanceof TypeError ? new Error(tr("chat.fallback", FALLBACK_ERROR)) : error;
     } finally {
       clearTimeout(timer);
     }

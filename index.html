@@ -7,20 +7,27 @@
   <meta name="description" content="Portfolio of Luis Sautto: IT systems engineer and AI developer based in Vienna. Projects in Python, TypeScript and AI agents.">
 
   <!-- Link preview when shared (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Luis Sautto | IT Systems &amp; AI Development">
-  <meta property="og:description" content="IT systems engineer and AI developer based in Vienna. My projects and experience.">
-  <meta property="og:image" content="https://luissr07.github.io/img/perfil.jpg">
+  <meta property="og:description" content="IT systems engineer and AI developer in Vienna. Projects, experience, and an AI assistant you can ask about me.">
+  <!-- 1200 x 630, generated from og-template.html -->
+  <meta property="og:image" content="https://luissr07.github.io/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luis Sautto, IT Systems and AI Development, Vienna">
   <meta property="og:url" content="https://luissr07.github.io/">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_AT">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- Fonts are served from this site: no visitor data goes to Google. -->
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=20261202">
+  <link rel="stylesheet" href="css/fonts.css?v=20261202b">
   <meta name="theme-color" content="#12161b">
-  <link rel="stylesheet" href="css/style.css?v=20261202">
-  <link rel="stylesheet" href="css/chat.css?v=20261202">
+  <link rel="stylesheet" href="css/style.css?v=20261202b">
+  <link rel="stylesheet" href="css/chat.css?v=20261202b">
 
   <!-- Apply saved theme before first paint (prevents flicker) -->
   <script>
@@ -30,23 +37,25 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <script src="js/main.js?v=20261202" defer></script>
-  <script src="js/chat.js?v=20261202" defer></script>
+  <script src="js/i18n.js?v=20261202b" defer></script>
+  <script src="js/main.js?v=20261202b" defer></script>
+  <script src="js/chat.js?v=20261202b" defer></script>
 </head>
 <body>
-  <a href="#content" class="skip-link">Skip to content</a>
+  <a href="#content" class="skip-link" data-i18n="skip">Skip to content</a>
 
   <!-- ===== NAVIGATION ===== -->
   <header class="nav">
     <div class="container nav__inner">
       <a href="#home" class="nav__logo">Luis Sautto</a>
-      <button type="button" class="nav__toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false">☰</button>
-      <nav class="nav__links" id="menu" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+      <button type="button" class="nav__toggle" aria-label="Open menu" data-i18n-attr="aria-label:nav.openMenu" aria-controls="menu" aria-expanded="false">☰</button>
+      <nav class="nav__links" id="menu" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <button type="button" class="lang-toggle" lang="de" aria-label="Auf Deutsch anzeigen">DE</button>
         <button type="button" class="theme-toggle" aria-label="Switch to light theme">☀️</button>
       </nav>
     </div>
@@ -57,33 +66,33 @@
     <section id="home" class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to IT &amp; AI roles · Vienna / Remote</p>
-          <p class="hero__hello">Hi, I'm</p>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to IT &amp; AI roles · Vienna / Remote</span></p>
+          <p class="hero__hello" data-i18n="hero.hello">Hi, I'm</p>
           <h1>Luis Sautto</h1>
-          <h2 class="hero__role">IT Systems &amp; AI Development <span class="accent">Python · AI · Automation</span></h2>
-          <p class="hero__desc">
+          <h2 class="hero__role" data-i18n-html="hero.role">IT Systems &amp; AI Development <span class="accent">Python · AI · Automation</span></h2>
+          <p class="hero__desc" data-i18n="hero.desc">
             Systems engineer with 5 years in IT administration and support.
             Today I build applications and AI agents with clean, tested code.
           </p>
           <div class="hero__buttons">
-            <a href="#projects" class="btn btn--primary">View projects</a>
-            <a href="docs/CV-Luis-Sautto.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Download CV</a>
+            <a href="#projects" class="btn btn--primary" data-i18n="hero.viewProjects">View projects</a>
+            <a href="docs/CV-Luis-Sautto.pdf" class="btn btn--ghost" target="_blank" rel="noopener" data-i18n="hero.downloadCv">Download CV</a>
           </div>
           <div class="hero__social">
             <a href="https://github.com/LuisSR07" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/luis-sautto-rivera" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-        <ul class="stats" aria-label="Key figures">
-          <li><strong>5</strong><span>years in IT</span></li>
-          <li><strong>~2,500</strong><span>devices managed</span></li>
-          <li><strong>3</strong><span>countries worked in</span></li>
-          <li><strong>3</strong><span>languages</span></li>
+        <ul class="stats" aria-label="Key figures" data-i18n-attr="aria-label:stats.label">
+          <li><strong>5</strong><span data-i18n="stats.years">years in IT</span></li>
+          <li><strong data-i18n="stats.devicesNum">~2,500</strong><span data-i18n="stats.devices">devices managed</span></li>
+          <li><strong>3</strong><span data-i18n="stats.countries">countries worked in</span></li>
+          <li><strong>3</strong><span data-i18n="stats.languages">languages</span></li>
         </ul>
         <div class="hero__photo">
           <picture>
             <source srcset="img/perfil.webp" type="image/webp">
-            <img src="img/perfil.jpg" alt="Portrait of Luis Sautto" width="280" height="280">
+            <img src="img/perfil.jpg" alt="Portrait of Luis Sautto" data-i18n-attr="alt:hero.photoAlt" width="280" height="280">
           </picture>
         </div>
       </div>
@@ -92,22 +101,22 @@
     <!-- ===== ABOUT ===== -->
     <section id="about" class="section">
       <div class="container">
-        <h2 class="section__title">About me</h2>
+        <h2 class="section__title" data-i18n="about.title">About me</h2>
         <div class="about">
-          <p>
+          <p data-i18n-html="about.p1">
             I'm a <strong>Software &amp; Systems Engineer</strong> with almost 20 years of professional
             experience across Mexico, the US and Austria. <strong>5 of those years have been in IT</strong>:
             administration, support and systems engineering, including 2 years fully remote for
             <strong>Colgate-Palmolive</strong> in the US. The rest I spent in sales, finance,
             marketing and running my own businesses.
           </p>
-          <p>
+          <p data-i18n-html="about.p2">
             I'm currently completing a <strong>Master in AI Development</strong> at BIG school,
             building websites, AI agents and automations with Python, Clean Architecture and testing.
             That mix of backgrounds gives me something less common in IT:
             I understand the business side and I know how to talk to customers.
           </p>
-          <p>
+          <p data-i18n-html="about.p3">
             Based in <strong>Vienna</strong> with a permanent Austrian work permit.
             Native Spanish, fluent English, German in progress (A2).
           </p>
@@ -118,37 +127,37 @@
     <!-- ===== EXPERIENCE ===== -->
     <section id="experience" class="section">
       <div class="container">
-        <h2 class="section__title">Experience</h2>
+        <h2 class="section__title" data-i18n="exp.title">Experience</h2>
         <ol class="timeline">
           <li class="timeline__item">
-            <p class="timeline__date">04/2026 – present</p>
-            <h3>Master in AI Development · <span class="accent">BIG school</span></h3>
-            <p>Websites and AI agents with Python, Clean Architecture and testing. LLMs, RAG, MCP, Docker and GitHub Actions.</p>
+            <p class="timeline__date" data-i18n="exp.d1">04/2026 – present</p>
+            <h3 data-i18n-html="exp.h1">Master in AI Development · <span class="accent">BIG school</span></h3>
+            <p data-i18n="exp.p1">Websites and AI agents with Python, Clean Architecture and testing. LLMs, RAG, MCP, Docker and GitHub Actions.</p>
           </li>
           <li class="timeline__item">
             <p class="timeline__date">01/2026 – 03/2026</p>
             <h3>Marketing Manager · <span class="accent">ambient living cosmetics</span></h3>
-            <p>Built the brand's digital presence from zero: content strategy, campaigns and influencer collaborations.</p>
+            <p data-i18n="exp.p2">Built the brand's digital presence from zero: content strategy, campaigns and influencer collaborations.</p>
           </li>
           <li class="timeline__item">
             <p class="timeline__date">2023 – 2025</p>
             <h3>Systems Engineer · <span class="accent">Colgate-Palmolive / Hill's</span></h3>
-            <p>Owned the lifecycle of ~2,500 IT devices across 40+ US sites and reconciled ~$2M in annual lease payments with Finance. Fully remote.</p>
+            <p data-i18n="exp.p3">Owned the lifecycle of ~2,500 IT devices across 40+ US sites and reconciled ~$2M in annual lease payments with Finance. Fully remote.</p>
           </li>
           <li class="timeline__item">
             <p class="timeline__date">2021 – 2023</p>
-            <h3>IT Administrator &amp; Support · <span class="accent">Alkemy</span></h3>
-            <p>Administered and monitored the infrastructure of a ride-sharing platform. Built Python automation tools.</p>
+            <h3 data-i18n-html="exp.h4">IT Administrator &amp; Support · <span class="accent">Alkemy</span></h3>
+            <p data-i18n="exp.p4">Administered and monitored the infrastructure of a ride-sharing platform. Built Python automation tools.</p>
           </li>
         </ol>
-        <p class="timeline__more">Full background in my <a href="docs/CV-Luis-Sautto.pdf" target="_blank" rel="noopener">CV (PDF)</a>.</p>
+        <p class="timeline__more" data-i18n-html="exp.more">Full background in my <a href="docs/CV-Luis-Sautto.pdf" target="_blank" rel="noopener">CV (PDF)</a>.</p>
       </div>
     </section>
 
     <!-- ===== PROJECTS ===== -->
     <section id="projects" class="section">
       <div class="container">
-        <h2 class="section__title">Projects</h2>
+        <h2 class="section__title" data-i18n="proj.title">Projects</h2>
 
         <div class="projects">
 
@@ -156,11 +165,11 @@
           <article class="card">
             <picture>
               <source srcset="img/projects/cv-assistant.webp" type="image/webp">
-              <img class="card__img" src="img/projects/cv-assistant.png" alt="The CV Assistant chat answering a question about Luis" width="960" height="540" loading="lazy">
+              <img class="card__img" src="img/projects/cv-assistant.png" alt="The CV Assistant chat answering a question about Luis" data-i18n-attr="alt:proj.cvAlt" width="960" height="540" loading="lazy">
             </picture>
             <div class="card__body">
-              <h3>CV Assistant · AI chatbot</h3>
-              <p>
+              <h3 data-i18n="proj.cvTitle">CV Assistant · AI chatbot</h3>
+              <p data-i18n-html="proj.cvText">
                 The chat on this page. Recruiters ask about my experience and
                 <strong>Claude answers using only my CV</strong>, in English, German or Spanish.
                 Python backend with Clean Architecture, rate limiting, prompt-injection defences,
@@ -170,7 +179,7 @@
                 <li>Python</li><li>FastAPI</li><li>Claude API</li><li>pytest</li><li>GitHub Actions</li><li>Vercel</li>
               </ul>
               <div class="card__links">
-                <button type="button" class="card__try" data-open-chat>Try it →</button>
+                <button type="button" class="card__try" data-open-chat data-i18n="proj.try">Try it →</button>
                 <a href="https://github.com/LuisSR07/cv-assistant" target="_blank" rel="noopener">Code →</a>
               </div>
             </div>
@@ -180,11 +189,11 @@
           <article class="card">
             <picture>
               <source srcset="img/projects/task-manager.webp" type="image/webp">
-              <img class="card__img" src="img/projects/task-manager.png" alt="Terminal showing the Smart Task Manager menu" width="802" height="513" loading="lazy">
+              <img class="card__img" src="img/projects/task-manager.png" alt="Terminal showing the Smart Task Manager menu" data-i18n-attr="alt:proj.taskAlt" width="802" height="513" loading="lazy">
             </picture>
             <div class="card__body">
               <h3>Smart Task Manager</h3>
-              <p>
+              <p data-i18n-html="proj.taskText">
                 Python command-line app to manage tasks with JSON persistence.
                 It uses the OpenAI API to <strong>automatically break down complex tasks</strong>
                 into simple, actionable subtasks.
@@ -202,11 +211,11 @@
           <article class="card">
             <picture>
               <source srcset="img/projects/pedido-express.webp" type="image/webp">
-              <img class="card__img" src="img/projects/pedido-express.png" alt="Terminal showing the PedidoExpress test suite passing" width="960" height="540" loading="lazy">
+              <img class="card__img" src="img/projects/pedido-express.png" alt="Terminal showing the PedidoExpress test suite passing" data-i18n-attr="alt:proj.pedidoAlt" width="960" height="540" loading="lazy">
             </picture>
             <div class="card__body">
-              <h3>PedidoExpress · SOLID Refactor</h3>
-              <p>
+              <h3 data-i18n="proj.pedidoTitle">PedidoExpress · SOLID Refactor</h3>
+              <p data-i18n-html="proj.pedidoText">
                 Refactored an online store's order service, split into single-responsibility
                 modules (<strong>SRP</strong>). New customer types, payment methods and invoice
                 formats are added as new files, without editing existing code (<strong>OCP</strong>).
@@ -225,11 +234,11 @@
           <article class="card">
             <picture>
               <source srcset="img/projects/portfolio.webp" type="image/webp">
-              <img class="card__img" src="img/projects/portfolio.png" alt="Home section of this portfolio" width="960" height="540" loading="lazy">
+              <img class="card__img" src="img/projects/portfolio.png" alt="Home section of this portfolio" data-i18n-attr="alt:proj.portfolioAlt" width="960" height="540" loading="lazy">
             </picture>
             <div class="card__body">
-              <h3>This portfolio</h3>
-              <p>
+              <h3 data-i18n="proj.portfolioTitle">This portfolio</h3>
+              <p data-i18n="proj.portfolioText">
                 Personal website built from scratch with HTML, CSS and JavaScript, no frameworks.
                 Responsive design, light/dark mode and deployed with GitHub Pages.
               </p>
@@ -249,22 +258,22 @@
     <!-- ===== SKILLS ===== -->
     <section id="skills" class="section">
       <div class="container">
-        <h2 class="section__title">Skills</h2>
+        <h2 class="section__title" data-i18n="skills.title">Skills</h2>
         <div class="skills">
           <div class="skills__group">
-            <h3>Development</h3>
+            <h3 data-i18n="skills.dev">Development</h3>
             <ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>HTML/CSS</li><li>Bash</li><li>PowerShell</li><li>Git/GitHub</li><li>Docker</li></ul>
           </div>
           <div class="skills__group">
-            <h3>AI</h3>
-            <ul class="tags"><li>LLM APIs</li><li>AI agents</li><li>MCP</li><li>RAG</li><li>n8n</li><li>Claude Code</li><li>Cursor</li><li>GitHub Copilot</li></ul>
+            <h3 data-i18n="skills.ai">AI</h3>
+            <ul class="tags"><li>LLM APIs</li><li data-i18n="skills.agents">AI agents</li><li>MCP</li><li>RAG</li><li>n8n</li><li>Claude Code</li><li>Cursor</li><li>GitHub Copilot</li></ul>
           </div>
           <div class="skills__group">
-            <h3>IT Systems</h3>
+            <h3 data-i18n="skills.it">IT Systems</h3>
             <ul class="tags"><li>Microsoft 365</li><li>Google Workspace</li><li>Entra ID</li><li>SSO/MFA</li><li>Intune</li><li>Windows/macOS/Linux</li><li>ITIL</li><li>Jira</li></ul>
           </div>
           <div class="skills__group">
-            <h3>Best practices</h3>
+            <h3 data-i18n="skills.best">Best practices</h3>
             <ul class="tags"><li>Clean Architecture</li><li>SOLID</li><li>Testing</li><li>OOP</li><li>OWASP</li></ul>
           </div>
         </div>
@@ -274,8 +283,8 @@
     <!-- ===== BEYOND THE CODE ===== -->
     <section id="beyond" class="section">
       <div class="container">
-        <h2 class="section__title">Beyond the code</h2>
-        <p class="beyond__intro">
+        <h2 class="section__title" data-i18n="beyond.title">Beyond the code</h2>
+        <p class="beyond__intro" data-i18n="beyond.intro">
           I didn't get into IT through a classroom. I got in through a business I opened at 17.
           Today I live in Vienna with my wife, who is Austrian: we moved here to be close to her
           family, and because we both love to travel. Off the clock you'll find me on a motorcycle
@@ -284,23 +293,23 @@
         <ul class="beyond">
           <li class="beyond__item">
             <p class="beyond__year">2007</p>
-            <h3>My first business, at 17</h3>
-            <p>I opened an internet café in Mexico City. I assembled every computer, installed the operating systems and kept the network running. That's where IT started for me.</p>
+            <h3 data-i18n="beyond.h1">My first business, at 17</h3>
+            <p data-i18n="beyond.p1">I opened an internet café in Mexico City. I assembled every computer, installed the operating systems and kept the network running. That's where IT started for me.</p>
           </li>
           <li class="beyond__item">
             <p class="beyond__year">2008 – 2016</p>
-            <h3>Eight years behind the counter</h3>
-            <p>I ran an electronics store with a team of three. Selling phones and TVs every day taught me to listen to customers and explain technology in plain words.</p>
+            <h3 data-i18n="beyond.h2">Eight years behind the counter</h3>
+            <p data-i18n="beyond.p2">I ran an electronics store with a team of three. Selling phones and TVs every day taught me to listen to customers and explain technology in plain words.</p>
           </li>
           <li class="beyond__item">
             <p class="beyond__year">2011 – 2016</p>
-            <h3>Behind the decks</h3>
-            <p>Techno and electronic music DJ in Mexico City clubs and hotels, including W Hotel. Reading a room and adjusting in real time is a skill I still use when supporting users.</p>
+            <h3 data-i18n="beyond.h3">Behind the decks</h3>
+            <p data-i18n="beyond.p3">Techno and electronic music DJ in Mexico City clubs and hotels, including W Hotel. Reading a room and adjusting in real time is a skill I still use when supporting users.</p>
           </li>
           <li class="beyond__item">
             <p class="beyond__year">2021</p>
-            <h3>Birria tacos in a pandemic</h3>
-            <p>When everything closed, I started a small Mexican food business. Adapting fast when plans fall apart is something no course teaches.</p>
+            <h3 data-i18n="beyond.h4">Birria tacos in a pandemic</h3>
+            <p data-i18n="beyond.p4">When everything closed, I started a small Mexican food business. Adapting fast when plans fall apart is something no course teaches.</p>
           </li>
         </ul>
       </div>
@@ -309,17 +318,17 @@
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="section section--center">
       <div class="container">
-        <h2 class="section__title">Contact</h2>
-        <p class="contact__text">
+        <h2 class="section__title" data-i18n="contact.title">Contact</h2>
+        <p class="contact__text" data-i18n="contact.text">
           Have an opportunity or want to talk about a project? Drop me a line, I reply quickly.
         </p>
-        <a href="mailto:luissautto07@gmail.com" class="btn btn--primary">Send an email</a>
+        <a href="mailto:luissautto07@gmail.com" class="btn btn--primary" data-i18n="contact.button">Send an email</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Designed &amp; built by Luis Sautto · <span id="year"></span> · <a href="privacy.html">Privacy &amp; Impressum</a></p>
+    <p><span data-i18n="footer.built">Designed &amp; built by</span> Luis Sautto · <span id="year"></span> · <a href="privacy.html" data-i18n="footer.privacy" data-i18n-attr="href:footer.privacyHref">Privacy &amp; Impressum</a></p>
   </footer>
 
 </body>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<!-- Template used to generate img/og-image.jpg (the link preview for LinkedIn and others).
+     Not linked from the site. Render it at 1200 x 630 and take a screenshot. -->
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: #12161b; color: #eceef1; font-family: "Inter", sans-serif;
+    display: grid; grid-template-columns: 1fr 360px; align-items: center; gap: 60px;
+    padding: 0 90px;
+    position: relative;
+  }
+  body::before { /* copper gradient bar on the left, like the cards on the site */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+    background: linear-gradient(180deg, #a4512f, #e0936b);
+  }
+  .status {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 8px 18px; border: 1px solid #2b323b; border-radius: 999px;
+    background: #1a1f26; color: #a3abb5; font-size: 22px;
+  }
+  .status span { width: 12px; height: 12px; border-radius: 50%; background: #22c55e; }
+  h1 { font-family: "Fraunces", serif; font-weight: 700; font-size: 92px; line-height: 1; letter-spacing: -0.02em; margin: 28px 0 18px; }
+  .role { font-family: "Fraunces", serif; font-weight: 600; font-size: 38px; color: #a3abb5; }
+  .skills { color: #e0936b; font-weight: 600; font-size: 30px; margin-top: 10px; }
+  .url { margin-top: 44px; font-size: 24px; color: #a3abb5; }
+  .url b { color: #eceef1; font-weight: 600; }
+  .photo {
+    width: 360px; height: 360px; border-radius: 50%; padding: 8px;
+    background: linear-gradient(135deg, #a4512f, #e0936b);
+  }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="status"><span></span>Open to IT &amp; AI roles · Vienna / Remote</p>
+    <h1>Luis Sautto</h1>
+    <p class="role">IT Systems &amp; AI Development</p>
+    <p class="skills">Python · AI · Automation</p>
+    <p class="url"><b>luissr07.github.io</b> · Ask my AI assistant about me</p>
+  </div>
+  <div class="photo"><img src="img/perfil.jpg" alt=""></div>
+</body>
+</html>

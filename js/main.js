@@ -22,10 +22,13 @@ links.querySelectorAll("a").forEach((link) =>
 const themeBtn = document.querySelector(".theme-toggle");
 
 // The initial theme is already applied by the <head> script; here we only sync the button.
+const tr = (key, english) => (window.i18n ? window.i18n.t(key, english) : english);
+
 function updateThemeButton(theme) {
-  const next = theme === "light" ? "dark" : "light";
   themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
-  themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
+  themeBtn.setAttribute("aria-label", theme === "light"
+    ? tr("theme.toDark", "Switch to dark theme")
+    : tr("theme.toLight", "Switch to light theme"));
 }
 
 function setTheme(theme) {
@@ -40,6 +43,11 @@ themeBtn.addEventListener("click", () => {
   const current = document.documentElement.getAttribute("data-theme");
   setTheme(current === "light" ? "dark" : "light");
 });
+
+// When the language changes (see i18n.js), translate the button's label too.
+document.addEventListener("i18n:change", () =>
+  updateThemeButton(document.documentElement.getAttribute("data-theme"))
+);
 
 // Respect the visitor's system setting: no movement if they asked for less motion.
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -110,26 +118,30 @@ if (timeline) {
 
 // ===== Key figures count up when they appear =====
 function countUp(el) {
-  // "~2,500" -> prefix "~", target 2500. The final text is always the original one.
+  // "~2,500" (English) or "~2.500" (German) -> prefix "~", target 2500.
   const original = el.textContent;
-  const match = original.match(/^(\D*)([\d,]+)(.*)$/);
+  const match = original.match(/^(\D*)([\d.,]+)(.*)$/);
   if (!match) return;
   const [, prefix, digits, suffix] = match;
-  const target = Number(digits.replace(/,/g, ""));
+  const target = Number(digits.replace(/[.,]/g, ""));
   const duration = 1500;
   const start = performance.now();
 
   function frame(now) {
     const t = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - t, 3); // Fast at first, gentle at the end.
-    el.textContent = prefix + Math.round(target * eased).toLocaleString("en-US") + suffix;
+    // Thousands separator of the current page language: 2,500 in English, 2.500 in German.
+    const locale = document.documentElement.lang === "de" ? "de-DE" : "en-US";
+    el.textContent = prefix + Math.round(target * eased).toLocaleString(locale) + suffix;
     if (t < 1) requestAnimationFrame(frame);
-    else el.textContent = original;
+    // The final text comes from the translations, in case the language changed meanwhile.
+    else el.textContent = el.dataset.i18n && window.i18n ? window.i18n.textFor(el) : original;
   }
   requestAnimationFrame(frame);
 }
 
-if (!reduceMotion) {
+// Start after DOMContentLoaded, once i18n.js has put the numbers in the right language.
+if (!reduceMotion) document.addEventListener("DOMContentLoaded", () => {
   const statsObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -142,4 +154,4 @@ if (!reduceMotion) {
     { threshold: 0.6 }
   );
   document.querySelectorAll(".stats strong").forEach((el) => statsObserver.observe(el));
-}
+});
