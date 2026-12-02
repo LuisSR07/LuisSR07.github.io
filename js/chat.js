@@ -4,8 +4,10 @@
 (() => {
   // On localhost we talk to the backend running on this machine, otherwise to Vercel.
   const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+  // Locally, use the same host name as the page (localhost or 127.0.0.1): the browser treats
+  // them as different origins, and the backend's CORS list must match the page exactly.
   const API_URL = IS_LOCAL
-    ? "http://localhost:8001/chat"
+    ? `http://${location.hostname}:8001/chat`
     : "https://cv-assistant-one.vercel.app/chat";
 
   const MAX_QUESTION_LENGTH = 500; // Same limit as the backend.
@@ -172,8 +174,13 @@
       if (error.name === "AbortError") {
         throw new Error(tr("chat.timeout", "The assistant is taking too long. Please try again in a moment."));
       }
-      // Network failures (offline, blocked...) have technical messages: show ours instead.
-      throw error instanceof TypeError ? new Error(tr("chat.fallback", FALLBACK_ERROR)) : error;
+      // Network failures (offline, blocked by CORS...) have technical messages: show ours to the
+      // visitor, and keep the real cause in the browser console for whoever debugs it.
+      if (error instanceof TypeError) {
+        console.warn("Chat: could not reach the assistant API at", API_URL, error);
+        throw new Error(tr("chat.fallback", FALLBACK_ERROR));
+      }
+      throw error;
     } finally {
       clearTimeout(timer);
     }
