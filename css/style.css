@@ -118,7 +118,7 @@ a:hover { color: var(--accent-hover); }
   padding-top: 2rem; border-top: 1px solid var(--border);
 }
 .stats li { display: flex; flex-direction: column; }
-.stats strong { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--text); line-height: 1.2; }
+.stats strong { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--text); line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stats span { font-size: 0.85rem; color: var(--text-muted); }
 
 /* ===== SECTIONS ===== */
@@ -130,13 +130,30 @@ a:hover { color: var(--accent-hover); }
 .about strong { color: var(--text); }
 
 /* ===== EXPERIENCE (timeline) ===== */
-.timeline { list-style: none; max-width: 780px; border-left: 2px solid var(--border); }
+/* The grey track is ::before; ::after is the accent line that "draws" itself as you scroll.
+   main.js updates --progress (0 to 1) and adds .lit to each item the line has reached. */
+.timeline { list-style: none; max-width: 780px; position: relative; --progress: 0; }
+.timeline::before, .timeline::after {
+  content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%;
+}
+.timeline::before { background: var(--border); }
+.timeline::after {
+  background: var(--accent);
+  transform: scaleY(var(--progress)); transform-origin: top;
+}
 .timeline__item { position: relative; padding: 0 0 2.2rem 2rem; }
 .timeline__item::before {
-  content: ""; position: absolute; left: -7px; top: 0.4rem;
+  content: ""; position: absolute; left: -7px; top: 0.4rem; z-index: 1;
   width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
+  background: var(--border); box-shadow: 0 0 0 4px var(--bg);
+  transition: background 0.3s, box-shadow 0.3s;
 }
+.timeline__item.lit::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 14px 2px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.timeline__item > * { transition: opacity 0.4s; }
+.timeline__item:not(.lit) > * { opacity: 0.45; }
 .timeline__date { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); }
 .timeline__item h3 { font-size: 1.1rem; margin: 0.2rem 0 0.4rem; }
 .timeline__item p:last-child { color: var(--text-muted); font-size: 0.95rem; }
@@ -202,4 +219,6 @@ a:hover { color: var(--accent-hover); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  .timeline { --progress: 1 !important; }
+  .timeline__item > * { opacity: 1 !important; }
 }
