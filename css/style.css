@@ -217,6 +217,17 @@ a:hover { color: var(--accent-hover); }
 .beyond__item h3 { font-size: 1.25rem; margin: 0.2rem 0 0.6rem; }
 .beyond__item p:last-child { color: var(--text-muted); font-size: 0.95rem; }
 
+/* ===== LEGAL PAGE (privacy.html) ===== */
+.legal { max-width: 760px; }
+.legal h2 { font-size: 1.5rem; margin: 2.5rem 0 0.8rem; }
+.legal h3 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
+.legal p { color: var(--text-muted); margin-bottom: 0.8rem; }
+.legal section + section { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.legal__switch { font-weight: 600; }
+.legal__updated { margin-top: 3rem; font-size: 0.85rem; }
+.footer a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer a:hover { color: var(--accent); }
+
 /* ===== CONTACT / FOOTER ===== */
 .contact__text { color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; }
 .footer { text-align: center; padding: 2rem 0; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); }

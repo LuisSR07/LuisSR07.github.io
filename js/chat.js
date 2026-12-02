@@ -82,7 +82,9 @@
   const sendBtn = el("button", { type: "submit", class: "chat__send", "aria-label": "Send" }, "➤");
   form.append(input, sendBtn);
 
-  const note = el("p", { class: "chat__note" }, "AI answers can contain mistakes.");
+  // Privacy notice: visitors should know where their questions go before they type.
+  const note = el("p", { class: "chat__note" }, "AI answers can contain mistakes. Questions are processed by Anthropic. ");
+  note.append(el("a", { href: "privacy.html" }, "Privacy"));
 
   panel.append(header, messages, suggestions, form, note);
   document.body.append(launcher, panel);

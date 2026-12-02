@@ -109,3 +109,6 @@
 
 /* Room at the end of the page, so the floating button never covers the footer. */
 .footer { padding-bottom: 5rem; }
+
+.chat__note a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+.chat__note a:hover { color: var(--accent); }
