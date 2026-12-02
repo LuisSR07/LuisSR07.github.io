@@ -1,0 +1,107 @@
+/* ===== CV ASSISTANT CHAT ===== */
+/* Uses the theme variables from style.css, so it follows light/dark mode automatically. */
+
+/* Floating button */
+.chat-launcher {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 50;
+  width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--accent); color: var(--bg); font-size: 1.6rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, background 0.2s;
+}
+.chat-launcher:hover { transform: scale(1.08); background: var(--accent-hover); }
+
+/* Panel */
+.chat {
+  position: fixed; right: 1.5rem; bottom: 6.5rem; z-index: 50;
+  width: min(380px, calc(100vw - 3rem)); height: min(560px, calc(100vh - 8.5rem));
+  display: flex; flex-direction: column;
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  animation: chat-in 0.25s ease-out;
+}
+/* [hidden] must win over display: flex above. */
+.chat[hidden] { display: none; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(16px); } }
+
+.chat__header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.2rem; border-bottom: 1px solid var(--border);
+}
+.chat__title { font-size: 1.05rem; }
+.chat__subtitle { font-size: 0.8rem; color: var(--text-muted); }
+.chat__close {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 1.1rem; padding: 0.3rem;
+}
+.chat__close:hover { color: var(--text); }
+
+/* Messages */
+.chat__messages {
+  flex: 1; overflow-y: auto; padding: 1rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.7rem;
+}
+.chat__msg {
+  max-width: 85%; padding: 0.65rem 0.9rem; border-radius: 14px;
+  font-size: 0.92rem; line-height: 1.5;
+  white-space: pre-wrap; /* Keeps the line breaks of lists in the answers. */
+  overflow-wrap: anywhere;
+}
+.chat__msg--assistant {
+  align-self: flex-start; background: var(--bg); border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+.chat__msg--user {
+  align-self: flex-end; background: var(--accent); color: var(--bg);
+  border-bottom-right-radius: 4px;
+}
+.chat__msg--error { border-color: #f87171; }
+
+/* "Typing..." dots */
+.chat__typing { display: flex; gap: 0.3rem; padding: 0.85rem 1rem; }
+.chat__typing span {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted);
+  animation: chat-dot 1.2s infinite;
+}
+.chat__typing span:nth-child(2) { animation-delay: 0.15s; }
+.chat__typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-dot { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+
+/* Suggested questions */
+.chat__suggestions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 1.2rem 0.8rem; }
+.chat__suggestions[hidden] { display: none; }
+.chat__chip {
+  font: inherit; font-size: 0.82rem; cursor: pointer;
+  padding: 0.4rem 0.8rem; border-radius: 999px;
+  border: 1px solid var(--accent); background: none; color: var(--accent);
+}
+.chat__chip:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Input */
+.chat__form { display: flex; gap: 0.5rem; padding: 0.8rem 1.2rem 0.4rem; border-top: 1px solid var(--border); }
+.chat__input {
+  flex: 1; min-width: 0; font: inherit; font-size: 0.92rem;
+  padding: 0.6rem 0.8rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+.chat__send {
+  width: 42px; border: none; border-radius: 8px; cursor: pointer;
+  background: var(--accent); color: var(--bg); font-size: 1rem;
+}
+.chat__send:hover:not(:disabled) { background: var(--accent-hover); }
+.chat button:disabled, .chat__input:disabled { opacity: 0.5; cursor: not-allowed; }
+.chat__note { font-size: 0.72rem; color: var(--text-muted); text-align: center; padding: 0 1rem 0.7rem; }
+
+/* Mobile: the panel takes the whole screen */
+@media (max-width: 480px) {
+  .chat { inset: 0; width: 100%; height: 100%; border-radius: 0; border: none; }
+  .chat-launcher { right: 1rem; bottom: 1rem; }
+  .chat:not([hidden]) ~ .chat-launcher, .chat-launcher[aria-expanded="true"] { display: none; }
+}
+
+/* "Try it" on the project card: a button that looks like the other card links */
+.card__try {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--accent);
+}
+.card__try:hover { color: var(--accent-hover); }

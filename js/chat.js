@@ -1,0 +1,191 @@
+// ===== CV Assistant: chat widget =====
+// Talks to the cv-assistant backend (FastAPI on Vercel): https://github.com/LuisSR07/cv-assistant
+// There are no secrets in this file. The API key lives only on the server.
+(() => {
+  // On localhost we talk to the backend running on this machine, otherwise to Vercel.
+  const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const API_URL = IS_LOCAL
+    ? "http://localhost:8001/chat"
+    : "https://cv-assistant-one.vercel.app/chat";
+
+  const MAX_QUESTION_LENGTH = 500; // Same limit as the backend.
+  const MAX_HISTORY = 10; // The backend keeps the last 10 messages, so we never send more.
+  const TIMEOUT_MS = 70000; // The backend gives up on Claude after 60 s; we wait a bit longer.
+
+  const GREETING =
+    "Hi! I'm Luis's AI assistant. Ask me about his experience, skills or projects. " +
+    "You can ask in English, Deutsch or Español.";
+  const SUGGESTIONS = [
+    "What's his IT experience?",
+    "Is he available to start?",
+    "What AI projects has he built?",
+  ];
+  const FALLBACK_ERROR =
+    "Something went wrong. You can reach Luis directly at luissautto07@gmail.com.";
+
+  // The conversation so far, sent with every question so the assistant keeps context.
+  const history = [];
+
+  // ----- Small helper to create elements -----
+  function el(tag, attributes = {}, text = "") {
+    const element = document.createElement(tag);
+    Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+    // textContent, never innerHTML: the text may come from a visitor or from the AI,
+    // so it is always shown as plain text and can never run as code (prevents XSS).
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  // ----- Build the widget -----
+  const launcher = el("button", {
+    type: "button",
+    class: "chat-launcher",
+    "aria-label": "Chat with Luis's AI assistant",
+    "aria-controls": "chat",
+    "aria-expanded": "false",
+  }, "💬");
+
+  const panel = el("section", { id: "chat", class: "chat", "aria-label": "Chat with Luis's AI assistant" });
+  panel.hidden = true;
+
+  const header = el("div", { class: "chat__header" });
+  const titles = el("div");
+  titles.append(
+    el("h2", { class: "chat__title" }, "Ask about Luis"),
+    el("p", { class: "chat__subtitle" }, "AI assistant · answers from his CV"),
+  );
+  const closeBtn = el("button", { type: "button", class: "chat__close", "aria-label": "Close chat" }, "✕");
+  header.append(titles, closeBtn);
+
+  // role="log" + aria-live: screen readers announce each new message.
+  const messages = el("div", { class: "chat__messages", role: "log", "aria-live": "polite" });
+
+  const suggestions = el("div", { class: "chat__suggestions" });
+  SUGGESTIONS.forEach((question) => {
+    const chip = el("button", { type: "button", class: "chat__chip" }, question);
+    chip.addEventListener("click", () => ask(question));
+    suggestions.append(chip);
+  });
+
+  const form = el("form", { class: "chat__form" });
+  const input = el("input", {
+    type: "text",
+    class: "chat__input",
+    placeholder: "Type your question…",
+    maxlength: String(MAX_QUESTION_LENGTH),
+    autocomplete: "off",
+    "aria-label": "Your question",
+  });
+  const sendBtn = el("button", { type: "submit", class: "chat__send", "aria-label": "Send" }, "➤");
+  form.append(input, sendBtn);
+
+  const note = el("p", { class: "chat__note" }, "AI answers can contain mistakes.");
+
+  panel.append(header, messages, suggestions, form, note);
+  document.body.append(launcher, panel);
+
+  addMessage("assistant", GREETING);
+
+  // ----- Messages -----
+  function addMessage(role, text, extraClass = "") {
+    const bubble = el("p", { class: `chat__msg chat__msg--${role} ${extraClass}`.trim() }, text);
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+    return bubble;
+  }
+
+  function showTyping() {
+    const typing = el("p", { class: "chat__msg chat__msg--assistant chat__typing", "aria-label": "Assistant is typing" });
+    typing.append(el("span"), el("span"), el("span"));
+    messages.append(typing);
+    messages.scrollTop = messages.scrollHeight;
+    return typing;
+  }
+
+  function setBusy(busy) {
+    input.disabled = busy;
+    sendBtn.disabled = busy;
+    suggestions.querySelectorAll("button").forEach((chip) => (chip.disabled = busy));
+  }
+
+  // ----- Talking to the backend -----
+  async function ask(rawQuestion) {
+    const question = rawQuestion.trim();
+    if (!question || sendBtn.disabled) return;
+
+    suggestions.hidden = true; // Suggestions are only for the first question.
+    addMessage("user", question);
+    input.value = "";
+    setBusy(true);
+    const typing = showTyping();
+
+    try {
+      const answer = await fetchAnswer(question);
+      addMessage("assistant", answer);
+      // Only successful turns go into the history.
+      history.push({ role: "user", content: question }, { role: "assistant", content: answer });
+    } catch (error) {
+      addMessage("assistant", error.message, "chat__msg--error");
+    } finally {
+      typing.remove();
+      setBusy(false);
+      input.focus();
+    }
+  }
+
+  async function fetchAnswer(question) {
+    // AbortController lets us cancel the request if it takes too long.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, history: history.slice(-MAX_HISTORY) }),
+        signal: controller.signal,
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && typeof data.answer === "string") return data.answer;
+      // The backend sends friendly messages for known errors (limit reached, service down...).
+      throw new Error(typeof data.detail === "string" ? data.detail : FALLBACK_ERROR);
+    } catch (error) {
+      if (error.name === "AbortError") {
+        throw new Error("The assistant is taking too long. Please try again in a moment.");
+      }
+      // Network failures (offline, blocked...) have technical messages: show ours instead.
+      throw error instanceof TypeError ? new Error(FALLBACK_ERROR) : error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // ----- Open / close -----
+  function openChat() {
+    panel.hidden = false;
+    launcher.setAttribute("aria-expanded", "true");
+    input.focus();
+  }
+
+  function closeChat() {
+    panel.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
+  }
+
+  launcher.addEventListener("click", () => (panel.hidden ? openChat() : closeChat()));
+  closeBtn.addEventListener("click", closeChat);
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeChat();
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); // Stop the browser from reloading the page.
+    ask(input.value);
+  });
+
+  // Any element with data-open-chat (like "Try it" on the project card) opens the chat.
+  document.querySelectorAll("[data-open-chat]").forEach((button) =>
+    button.addEventListener("click", openChat)
+  );
+})();

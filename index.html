@@ -19,6 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0f172a">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
 
   <!-- Apply saved theme before first paint (prevents flicker) -->
   <script>
@@ -29,6 +30,7 @@
     })();
   </script>
   <script src="js/main.js" defer></script>
+  <script src="js/chat.js" defer></script>
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
@@ -152,6 +154,30 @@
           <!-- Project 1 -->
           <article class="card">
             <picture>
+              <source srcset="img/projects/cv-assistant.webp" type="image/webp">
+              <img class="card__img" src="img/projects/cv-assistant.png" alt="The CV Assistant chat answering a question about Luis" width="960" height="540" loading="lazy">
+            </picture>
+            <div class="card__body">
+              <h3>CV Assistant · AI chatbot</h3>
+              <p>
+                The chat on this page. Recruiters ask about my experience and
+                <strong>Claude answers using only my CV</strong>, in English, German or Spanish.
+                Python backend with Clean Architecture, rate limiting, prompt-injection defences,
+                41 tests and CI, deployed on Vercel.
+              </p>
+              <ul class="tags">
+                <li>Python</li><li>FastAPI</li><li>Claude API</li><li>pytest</li><li>GitHub Actions</li><li>Vercel</li>
+              </ul>
+              <div class="card__links">
+                <button type="button" class="card__try" data-open-chat>Try it →</button>
+                <a href="https://github.com/LuisSR07/cv-assistant" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <picture>
               <source srcset="img/projects/task-manager.webp" type="image/webp">
               <img class="card__img" src="img/projects/task-manager.png" alt="Terminal showing the Smart Task Manager menu" width="802" height="513" loading="lazy">
             </picture>
@@ -171,7 +197,7 @@
             </div>
           </article>
 
-          <!-- Project 2 -->
+          <!-- Project 3 -->
           <article class="card">
             <picture>
               <source srcset="img/projects/pedido-express.webp" type="image/webp">
@@ -194,7 +220,7 @@
             </div>
           </article>
 
-          <!-- Project 3 -->
+          <!-- Project 4 -->
           <article class="card">
             <picture>
               <source srcset="img/projects/portfolio.webp" type="image/webp">
