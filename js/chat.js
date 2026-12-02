@@ -10,6 +10,9 @@
 
   const MAX_QUESTION_LENGTH = 500; // Same limit as the backend.
   const MAX_HISTORY = 10; // The backend keeps the last 10 messages, so we never send more.
+  // The backend rejects history messages longer than this. A long answer is still shown in
+  // full; only the copy kept as conversation memory is shortened.
+  const MAX_HISTORY_MESSAGE_LENGTH = 2000;
   const TIMEOUT_MS = 70000; // The backend gives up on Claude after 60 s; we wait a bit longer.
 
   const GREETING =
@@ -123,7 +126,10 @@
       const answer = await fetchAnswer(question);
       addMessage("assistant", answer);
       // Only successful turns go into the history.
-      history.push({ role: "user", content: question }, { role: "assistant", content: answer });
+      history.push(
+        { role: "user", content: question },
+        { role: "assistant", content: answer.slice(0, MAX_HISTORY_MESSAGE_LENGTH) },
+      );
     } catch (error) {
       addMessage("assistant", error.message, "chat__msg--error");
     } finally {
