@@ -201,6 +201,21 @@ a:hover { color: var(--accent-hover); }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
 .skills__group h3 { margin-bottom: 1rem; }
 
+/* ===== BEYOND THE CODE ===== */
+.beyond__intro { max-width: 720px; color: var(--text-muted); font-size: 1.05rem; margin-bottom: 2.5rem; }
+.beyond { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; }
+.beyond__item {
+  padding: 1.6rem 1.8rem; border-radius: var(--radius);
+  background: var(--bg-alt); border: 1px solid var(--border);
+  /* A thin gradient bar on the left: the same terracotta-to-marigold thread as the rest. */
+  border-left: 4px solid transparent;
+  background-image: linear-gradient(var(--bg-alt), var(--bg-alt)), var(--gradient);
+  background-origin: border-box; background-clip: padding-box, border-box;
+}
+.beyond__year { font-size: 0.85rem; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
+.beyond__item h3 { font-size: 1.25rem; margin: 0.2rem 0 0.6rem; }
+.beyond__item p:last-child { color: var(--text-muted); font-size: 0.95rem; }
+
 /* ===== CONTACT / FOOTER ===== */
 .contact__text { color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; }
 .footer { text-align: center; padding: 2rem 0; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); }

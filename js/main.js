@@ -45,7 +45,7 @@ themeBtn.addEventListener("click", () => {
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ===== Reveal-on-scroll animation (cards appear one after another) =====
-const revealEls = document.querySelectorAll(".section, .card, .skills__group");
+const revealEls = document.querySelectorAll(".section, .card, .skills__group, .beyond__item");
 revealEls.forEach((el) => el.classList.add("reveal"));
 
 const observer = new IntersectionObserver(
@@ -55,7 +55,7 @@ const observer = new IntersectionObserver(
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
-      if (el.matches(".card, .skills__group")) {
+      if (el.matches(".card, .skills__group, .beyond__item")) {
         el.style.transitionDelay = `${cascade++ * 120}ms`;
         // Once it has appeared, remove the delay so hover effects react instantly.
         el.addEventListener("transitionend", function clear(event) {
