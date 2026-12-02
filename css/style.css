@@ -1,19 +1,20 @@
 /* ===== VARIABLES =====
-   Two palettes, one identity. Both use warm, neighbouring colours (terracotta and
-   marigold / cempasúchil, a nod to Mexico) and share the gradient between them.
-   All text colours pass WCAG AA contrast. --accent-2 is only for decoration. */
+   "Slate & copper": cool slate greys with a copper accent. The palette comes from the
+   profile photo: its blue sky stands out against copper (complementary colours), and the
+   copper echoes the warm skin tones. All text colours pass WCAG AA contrast.
+   --accent-2 is only for decoration. */
 
-/* Dark theme (default): "Cempasúchil" */
+/* Dark theme (default) */
 :root {
-  --bg: #15120f;
-  --bg-alt: #1f1a16;
-  --text: #f3ece2;
-  --text-muted: #b3a796;
-  --accent: #f2a93b;          /* marigold */
-  --accent-hover: #f7c372;
-  --accent-2: #e8774f;        /* light terracotta */
-  --on-accent: #15120f;       /* text on accent-coloured buttons */
-  --border: #3a322a;
+  --bg: #12161b;
+  --bg-alt: #1a1f26;
+  --text: #eceef1;
+  --text-muted: #a3abb5;
+  --accent: #e0936b;          /* light copper */
+  --accent-hover: #eab08f;
+  --accent-2: #a4512f;        /* deep copper */
+  --on-accent: #12161b;       /* text on accent-coloured buttons */
+  --border: #2b323b;
   --gradient: linear-gradient(135deg, var(--accent-2), var(--accent));
   --radius: 12px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -21,18 +22,18 @@
   --display: "Fraunces", Georgia, serif;
 }
 
-/* Light theme: "Terracota" */
+/* Light theme */
 [data-theme="light"] {
-  --bg: #f6f0e7;
-  --bg-alt: #fffaf3;
-  --text: #2a211b;
-  --text-muted: #6b5d52;
-  --accent: #b4472a;          /* terracotta */
-  --accent-hover: #963820;
-  --accent-2: #d98b1f;        /* ochre */
-  --on-accent: #fffaf3;
-  --border: #e6dacb;
-  --shadow: 0 10px 30px rgba(80, 50, 25, 0.10);
+  --bg: #f5f6f7;
+  --bg-alt: #ffffff;
+  --text: #1d232a;
+  --text-muted: #535c66;
+  --accent: #a4512f;          /* copper */
+  --accent-hover: #853f23;
+  --accent-2: #d08a63;        /* light copper */
+  --on-accent: #ffffff;
+  --border: #dfe3e7;
+  --shadow: 0 10px 30px rgba(20, 28, 38, 0.08);
 }
 
 /* ===== BASE ===== */
@@ -207,7 +208,7 @@ a:hover { color: var(--accent-hover); }
 .beyond__item {
   padding: 1.6rem 1.8rem; border-radius: var(--radius);
   background: var(--bg-alt); border: 1px solid var(--border);
-  /* A thin gradient bar on the left: the same terracotta-to-marigold thread as the rest. */
+  /* A thin gradient bar on the left: the same copper gradient as the rest. */
   border-left: 4px solid transparent;
   background-image: linear-gradient(var(--bg-alt), var(--bg-alt)), var(--gradient);
   background-origin: border-box; background-clip: padding-box, border-box;
