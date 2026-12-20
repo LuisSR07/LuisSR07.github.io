@@ -268,3 +268,7 @@ a:hover { color: var(--accent-hover); }
   .timeline { --progress: 1 !important; }
   .timeline__item > * { opacity: 1 !important; }
 }
+
+/* ===== ICONS (inline SVG, inherit text colour) ===== */
+.nav__toggle svg, .theme-toggle svg { display: block; width: 1.3rem; height: 1.3rem; }
+.theme-toggle { display: inline-flex; align-items: center; }

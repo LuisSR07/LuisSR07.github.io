@@ -72,14 +72,14 @@
     "skills.best": "Best Practices",
 
     "beyond.title": "Abseits des Codes",
-    "beyond.intro": "Zur IT bin ich nicht über einen Hörsaal gekommen, sondern über ein Geschäft, das ich mit 17 eröffnet habe. Heute lebe ich mit meiner Frau, die Österreicherin ist, in Wien: Wir sind hierhergezogen, um in der Nähe ihrer Familie zu sein, und weil wir beide gerne reisen. In meiner Freizeit findet man mich auf dem Motorrad (ich bin ein großer Motorradfan), auf Downhill-Trails, beim MMA-Training oder im Fitnessstudio.",
+    "beyond.intro": "Zur IT bin ich nicht über einen Hörsaal gekommen, sondern über ein Geschäft, das ich mit 17 eröffnet habe. Heute lebe ich in Wien und reise gern. In meiner Freizeit findet man mich auf dem Motorrad, auf Downhill-Trails, beim MMA-Training oder im Fitnessstudio.",
     "beyond.h1": "Mein erstes Geschäft, mit 17",
     "beyond.p1": "Ich habe in Mexiko-Stadt ein Internetcafé eröffnet. Jeden Computer habe ich selbst zusammengebaut, die Betriebssysteme installiert und das Netzwerk am Laufen gehalten. Dort hat meine IT-Laufbahn begonnen.",
-    "beyond.h2": "Acht Jahre hinter der Ladentheke",
+    "beyond.h2": "Acht Jahre im Elektronikhandel",
     "beyond.p2": "Ich habe ein Elektronikgeschäft mit einem Team von drei Personen geführt. Durch den täglichen Verkauf von Handys und Fernsehern habe ich gelernt, Kunden zuzuhören und Technik verständlich zu erklären.",
-    "beyond.h3": "Hinter den Plattentellern",
+    "beyond.h3": "Techno-DJ in Mexiko-Stadt",
     "beyond.p3": "Techno- und Electronic-DJ in Clubs und Hotels in Mexiko-Stadt, unter anderem im W Hotel. Die Stimmung im Raum zu lesen und mich in Echtzeit anzupassen, nutze ich bis heute im User-Support.",
-    "beyond.h4": "Birria-Tacos in der Pandemie",
+    "beyond.h4": "Ein Food-Business in der Pandemie",
     "beyond.p4": "Als alles schließen musste, habe ich ein kleines mexikanisches Food-Business gegründet. Schnell umzudenken, wenn Pläne scheitern, lernt man in keinem Kurs.",
 
     "contact.title": "Kontakt",

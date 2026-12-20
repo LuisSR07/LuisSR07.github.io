@@ -24,8 +24,11 @@ const themeBtn = document.querySelector(".theme-toggle");
 // The initial theme is already applied by the <head> script; here we only sync the button.
 const tr = (key, english) => (window.i18n ? window.i18n.t(key, english) : english);
 
+const ICON_SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const ICON_MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
 function updateThemeButton(theme) {
-  themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
+  themeBtn.innerHTML = theme === "light" ? ICON_MOON : ICON_SUN; // static markup, no user input
   themeBtn.setAttribute("aria-label", theme === "light"
     ? tr("theme.toDark", "Switch to dark theme")
     : tr("theme.toLight", "Switch to light theme"));

@@ -45,6 +45,10 @@
     return element;
   }
 
+  const ICON_CHAT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const ICON_SEND = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+
   // ----- Build the widget -----
   const launcher = el("button", {
     type: "button",
@@ -53,7 +57,8 @@
     "data-i18n-attr": "aria-label:chat.launcher",
     "aria-controls": "chat",
     "aria-expanded": "false",
-  }, "💬");
+  });
+  launcher.innerHTML = ICON_CHAT; // static markup, no user input
 
   const panel = el("section", { id: "chat", class: "chat", "aria-label": "Chat with Luis's AI assistant", "data-i18n-attr": "aria-label:chat.launcher" });
   panel.hidden = true;
@@ -64,7 +69,8 @@
     el("h2", { class: "chat__title", "data-i18n": "chat.title" }, "Ask about Luis"),
     el("p", { class: "chat__subtitle", "data-i18n": "chat.subtitle" }, "AI assistant · answers from his CV"),
   );
-  const closeBtn = el("button", { type: "button", class: "chat__close", "aria-label": "Close chat", "data-i18n-attr": "aria-label:chat.close" }, "✕");
+  const closeBtn = el("button", { type: "button", class: "chat__close", "aria-label": "Close chat", "data-i18n-attr": "aria-label:chat.close" });
+  closeBtn.innerHTML = ICON_CLOSE;
   header.append(titles, closeBtn);
 
   // role="log" + aria-live: screen readers announce each new message.
@@ -88,7 +94,8 @@
     "aria-label": "Your question",
     "data-i18n-attr": "placeholder:chat.placeholder;aria-label:chat.inputLabel",
   });
-  const sendBtn = el("button", { type: "submit", class: "chat__send", "aria-label": "Send", "data-i18n-attr": "aria-label:chat.send" }, "➤");
+  const sendBtn = el("button", { type: "submit", class: "chat__send", "aria-label": "Send", "data-i18n-attr": "aria-label:chat.send" });
+  sendBtn.innerHTML = ICON_SEND;
   form.append(input, sendBtn);
 
   // Privacy notice: visitors should know where their questions go before they type.
